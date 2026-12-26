@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly quest: Find the leak · Repo Quest</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body class="q1">
+<main class="game">
+<section class="mission wide" id="mission" aria-live="polite">
+  <div><span class="count" id="mCount"></span><h2 id="mTitle"></h2><p id="mHow"></p></div>
+  <div class="meters"><div class="metric" id="trust"></div></div>
+  <div class="wide bar" id="mBar" aria-hidden="true"></div>
+</section>
+<section class="card play">
+  <p id="status" class="box note" role="status" hidden></p>
+  <div id="nb"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="all">Run all cells</button><button class="btn" id="hint">Hint (free)</button><button class="btn" id="undo">Start again from Salma’s version</button></div>
+</section>
+<section class="card play" id="gate"><h2>Next month’s orders</h2><p class="muted">The shop will use the model on orders that nobody has returned <b>yet</b>. Your notebook’s score only counts if it also holds there.</p>
+  <button class="btn go" id="check">Try the model on next month</button><div id="verdict"></div></section>
+</main>
+<script src="../shared/config.js"></script>
+<script src="../shared/minigit.js"></script>
+<script src="../shared/python.js"></script>
+<script src="../shared/github.js"></script>
+<script src="../shared/scene.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="../shared/tips.js"></script>
+<script src="../shared/tree.js"></script>
+<script src="../shared/notebook.js"></script>
+<script src="../shared/cover.js"></script>
+<script src="../shared/fired.js"></script>
+<script src="../shared/content.js"></script>
+<script src="files.js"></script>
+<script src="cover.js"></script>
+<script src="level.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 4: Repair · Repo Quest</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body class="l4">
+<main class="game g3">
+<section class="mission wide" id="mission" aria-live="polite">
+  <div><span class="count" id="mCount"></span><h2 id="mTitle"></h2><p id="mHow"></p></div>
+  <div class="meters"><div class="metric" id="trust"></div></div>
+  <div class="wide bar" id="mBar" aria-hidden="true"></div>
+</section>
+<section class="stage-card wide"><div class="line" id="hist" role="group" aria-label="Commits, oldest first"></div><div class="legend"><span>One block is one commit, oldest on the left</span><span><i class="dot" style="background:#33cec0"></i>tests pass</span><span><i class="dot" style="background:#ff6b7a"></i>tests fail</span></div></section>
+<section class="card" id="work" aria-live="polite"></section>
+<div class="stack">
+  <section class="card" id="story"></section>
+  <section class="side grow short"><h3>Git commands you just used <span class="small">point at one</span></h3><pre class="wrap" id="log" tabindex="0">Nothing yet.</pre></section>
+</div>
+</main>
+<script src="../shared/config.js"></script>
+<script src="../shared/minigit.js"></script>
+<script src="../shared/python.js"></script>
+<script src="../shared/github.js"></script>
+<script src="../shared/scene.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="../shared/tips.js"></script>
+<script src="../shared/git.js"></script>
+<script src="../shared/tree.js"></script>
+<script src="../shared/cover.js"></script>
+<script src="../shared/fired.js"></script>
+<script src="../shared/content.js"></script>
+<script src="cover.js"></script>
+<script src="level.js"></script>
+</body>
+</html>

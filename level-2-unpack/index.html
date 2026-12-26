@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 2: Unpack · Repo Quest</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body class="l2">
+<main class="game g1" id="game">
+<section class="mission wide" id="mission" aria-live="polite">
+  <div><span class="count" id="mCount"></span><h2 id="mTitle"></h2><p id="mHow"></p></div>
+  <div class="meters"><div class="metric" id="trust"></div></div>
+  <div class="wide bar" id="mBar" aria-hidden="true"></div>
+</section>
+<div class="side read">
+  <section class="card" id="panel" aria-live="polite"></section>
+  <section class="card" id="trayCard"><h3>Still in Salma’s folder</h3><div class="chips" id="tray"></div></section>
+</div>
+<section class="card" id="treeCard">
+  <h2 class="stepname"><b>2</b> Click its folder</h2>
+  <div id="tree"></div>
+</section>
+<section class="side grow">
+  <h2 class="stepname"><b>3</b> Watch your repo grow</h2>
+  <svg class="stage" id="stage" role="img" aria-label="The same repo drawn as a town"></svg><div class="legend" id="legend"></div>
+  <h3>What git did for you <span class="small">point at a command</span></h3><pre class="wrap" id="log" tabindex="0">Nothing yet. Place the first file, and the git commands show up here.</pre>
+</section>
+</main>
+<script src="../shared/config.js"></script>
+<script src="../shared/minigit.js"></script>
+<script src="../shared/python.js"></script>
+<script src="../shared/github.js"></script>
+<script src="../shared/scene.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="../shared/tips.js"></script>
+<script src="../shared/git.js"></script>
+<script src="../shared/tree.js"></script>
+<script src="../shared/cover.js"></script>
+<script src="../shared/fired.js"></script>
+<script src="../shared/content.js"></script>
+<script src="cover.js"></script>
+<script src="level.js"></script>
+</body>
+</html>

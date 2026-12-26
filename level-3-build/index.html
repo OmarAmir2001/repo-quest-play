@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 3: Build · Repo Quest</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body class="l3">
+<main class="game g2">
+<section class="mission wide" id="mission" aria-live="polite">
+  <div><span class="count" id="mCount"></span><h2 id="mTitle"></h2><p id="mHow"></p></div>
+  <div class="meters"><div class="metric" id="trust"></div></div>
+  <div class="wide bar" id="mBar" aria-hidden="true"></div>
+</section>
+<section class="card" id="filesCard">
+  <h2>Your files</h2>
+  <div id="files"></div>
+</section>
+<section class="card" id="work">
+  <form id="nameForm" hidden><label for="path" id="pathLabel" style="margin-top:0">Folder and name of this file</label>
+  <div class="row" style="flex-wrap:nowrap"><input id="path" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="folder/name"><button class="btn go" id="createBtn" style="flex:none">Create</button></div>
+  <div id="nameNote" role="status"></div></form>
+  <div id="commitBox" hidden><label for="msg">What did you add, and why?</label><input id="msg" type="text" maxlength="72" placeholder="One short sentence" autocomplete="off">
+  <div class="row" style="margin-top:10px"><button class="btn go" id="commitBtn">Commit</button></div></div>
+  <h2 id="edName"></h2>
+  <textarea id="editor" rows="15" spellcheck="false" aria-label="File contents"></textarea>
+  <div id="live" aria-live="polite"></div>
+  <div class="row" style="margin-top:10px"><button class="btn go" id="testBtn" hidden>Run the tests</button></div>
+  <pre class="code" id="out" aria-live="polite" hidden></pre>
+  <div class="box good" id="model" hidden></div>
+</section>
+<section class="side grow">
+  <h2>Your repo</h2>
+  <svg class="stage" id="stage" role="img" aria-label="Your repo drawn as a town, one plot per folder"></svg><div class="legend"><span>pale: not in git</span><span>lifted: ticked</span><span>solid: committed</span></div>
+  <h3>Git commands you just used <span class="small">point at one</span></h3><pre class="wrap" id="log" tabindex="0"></pre>
+</section>
+</main>
+<script src="../shared/config.js"></script>
+<script src="../shared/minigit.js"></script>
+<script src="../shared/python.js"></script>
+<script src="../shared/github.js"></script>
+<script src="../shared/scene.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="../shared/tips.js"></script>
+<script src="../shared/git.js"></script>
+<script src="../shared/tree.js"></script>
+<script src="../shared/cover.js"></script>
+<script src="../shared/fired.js"></script>
+<script src="../shared/content.js"></script>
+<script src="cover.js"></script>
+<script src="level.js"></script>
+</body>
+</html>

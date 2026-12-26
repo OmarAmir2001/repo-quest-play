@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repo Quest</title>
+<link rel="stylesheet" href="shared/style.css">
+</head>
+<body class="l0">
+<div style="max-width:1240px;margin:0 auto;padding:34px 16px 14px">
+  <h1>The repo only Salma could run</h1>
+  <p style="font-size:16px;margin:10px 0 0;max-width:72ch">She trained the ride-time model, and she left yesterday. Turn her folder into a repo that runs on any laptop. Start with level 1, even if it looks easy. At the end of each level you take a real git repo home.</p>
+</div>
+<div class="levels" id="levels"></div>
+<div class="q1" style="max-width:1240px;margin:0 auto;padding:0 16px 40px">
+  <h2 style="font-size:23px">This week’s quest</h2>
+  <a class="card" href="weekly-find-the-leak/index.html" style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;color:inherit;text-decoration:none;border-left:6px solid var(--violet)">
+    <span style="flex:1 1 380px"><b style="font-size:18px">Find the leak</b><br>A model scores a perfect 1.00. Find out why it is lying. A real notebook with pandas and scikit-learn, in your browser.<br><span class="small muted">About 20 minutes. 10 points, and 5 coins when GitHub’s check is green.</span></span><span class="btn go">Play the quest</span></a>
+</div>
+<script src="shared/config.js"></script>
+<script src="shared/minigit.js"></script>
+<script src="shared/python.js"></script>
+<script src="shared/scene.js"></script>
+<script src="shared/ui.js"></script>
+<script>
+(function () {
+  const Q = Quest, iso = Q.isoAt(200, 96), B = (x, y, z, s, h, f) => Q.isoBox(iso, x, y, z, s, s, h, f, 2);
+  const files = [["a.py", -40, -40], [".env", 6, -44], ["test_a", -44, 6], ["x.yml", 4, 6]].map(([n, x, y]) => B(x, y, 10, 32, 28, Q.fileColor(n))).join("");
+  const art = {
+    1: () => B(-90, 10, 0, 56, 34, "var(--teal)") + B(34, -114, 0, 56, 34, "var(--amber)") + '<path d="M136 98 C176 80 250 120 300 98" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>',
+    2: () => B(-62, -62, 0, 124, 10, "var(--plot)") + files + B(-20, -22, 42, 32, 28, Q.fileColor("a.ipynb")),
+    3: () => B(-62, -62, 0, 124, 10, "var(--plot)") + [0, 1, 2].map((i) => B(-34 + i * 8, -34 + i * 8, 10 + i * 24, 68 - i * 16, 24, ["var(--f-set)", "var(--f-code)", "var(--f-test)"][i])).join(""),
+    4: () => [0, 1, 2, 3].map((i) => B(-104 + i * 52, -20, 0, 42, i === 3 ? 30 : 18, Q.flagFill(i < 2 ? "pass" : "fail"))).join("")
+  };
+  const info = {
+    1: ["level-1-basics", "Connect and fill in", "Never used git? Start here. Connect words, fill in code, order commands."],
+    2: ["level-2-unpack", "Sort", "Fourteen files and a folder tree. Decide where each one lives."],
+    3: ["level-3-build", "Code and commit", "Start from an empty folder. Eleven small tasks lead to a working package."],
+    4: ["level-4-repair", "Investigate", "Three alerts that sound the same. Find each cause and choose the right fix."]
+  };
+  Q.header(0);
+  Q.$("#levels").innerHTML = [1, 2, 3, 4].map((n) => {
+    const L = Q.config.levels[n], best = ((Q.save.levels || {})[n] || {}).trust;
+    return `<a class="level l${n}" href="${info[n][0]}/index.html"><svg viewBox="0 0 400 200" aria-hidden="true">${Q.grid("g" + n, 400, 200)}${art[n]()}</svg>
+      <span class="body"><h2 style="margin:0;font-size:23px">${n}. ${L.name}</h2><p>${info[n][2]}</p><p class="small"><b>${info[n][1]}.</b> ${L.points} points${L.coins ? `, and ${L.coins} coins when GitHub’s check is green` : ""}.${best ? ` Best trust: ${best}.` : ""}</p><span class="play">${best ? "Play again" : "Play"} →</span></span></a>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>

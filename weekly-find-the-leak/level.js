@@ -47,7 +47,7 @@
     nb.edited = false;
     if (v.ok) {
       won = true;
-      $("#verdict").innerHTML = bars(v) + `<div class="box info"><p><b>Why these columns?</b> Point at each one.</p><pre class="code wrap" style="margin-top:4px">${Q.explain('"price_egp", "delivery_days", "refund_minutes", "customer_rate"', [['"price_egp"', "Honest. The price is known the moment somebody orders."], ['"delivery_days"', "Honest. It is known before the customer decides to send it back."], ['"refund_minutes"', "A leak. It is only filled in after the order came back, so it is the answer itself."], ['"customer_rate"', "A leak the way Salma made it: the average included the test orders. Made from the training part only, it is honest."]])}</pre></div>`;
+      $("#verdict").innerHTML = bars(v) + `<div class="box info"><p><b>Why these columns?</b> Point at each one.</p><pre class="code wrap vs" style="margin-top:4px">${Q.explain('"price_egp", "delivery_days", "refund_minutes", "customer_rate"', [['"price_egp"', "Honest. The price is known the moment somebody orders."], ['"delivery_days"', "Honest. It is known before the customer decides to send it back."], ['"refund_minutes"', "A leak. It is only filled in after the order came back, so it is the answer itself."], ['"customer_rate"', "A leak the way Salma made it: the average included the test orders. Made from the training part only, it is honest."]])}</pre></div>`;
     } else {
       if (!first) trust.lose(8, STUDY[v.why]);
       const [t, why] = FIX[v.why];

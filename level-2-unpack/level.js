@@ -124,7 +124,7 @@
     const f = cur && file(cur);
     if (!f) return;
     $("#panel").innerHTML = `<div class="openfile" draggable="true" title="Drag me to a folder"><h2 class="stepname"><b>1</b> Read ${Q.fileIcon(f.name)} <span class="mono">${esc(f.name)}</span> <span class="small muted">${f.size}</span><button class="btn" id="hint">Hint (free)</button></h2>
-      <pre class="code wrap" tabindex="0" style="margin-top:0">${esc(f.body)}</pre></div>`;
+      <pre class="code wrap vs" tabindex="0" style="margin-top:0">${Q.code(f.body, f.name)}</pre></div>`;
     $("#hint").onclick = hint;
     $(".openfile").ondragstart = (e) => { e.dataTransfer.setData("text/plain", f.name); e.dataTransfer.effectAllowed = "move"; };
   }

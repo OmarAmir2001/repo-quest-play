@@ -129,12 +129,8 @@
 
   // code with explained parts: parts = [[text, why], ...] in the order in which they appear
   Q.explain = function (code, parts) {
-    let out = "", rest = code;
-    for (const [text, why] of parts) {
-      const at = rest.indexOf(text); if (at < 0) continue;
-      out += Q.esc(rest.slice(0, at)) + `<span class="tipword" tabindex="0" data-tip="${Q.esc(why)}">${Q.esc(text)}</span>`;
-      rest = rest.slice(at + text.length);
-    }
-    return out + Q.esc(rest);
+    const marks = []; let at = 0;
+    for (const [text, why] of parts) { const i = code.indexOf(text, at); if (i < 0) continue; marks.push([i, i + text.length, why]); at = i + text.length; }
+    return Q.code(code, "a.py", marks);
   };
 })();

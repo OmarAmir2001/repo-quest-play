@@ -108,15 +108,14 @@
   /* ---- put the snippet in the cell, and run it for real */
   function cell(r) {
     const snips = mix(r.snips); let pick = null, n = 0;
-    const [a, b] = r.code.split("___");
-    $("#task").innerHTML = `<div class="cell"><div class="in">In [<span id="n"> </span>]</div><pre class="src">${esc(a)}<span class="hole" id="hole" role="button" tabindex="0">pick a snippet</span>${esc(b)}</pre><pre class="res" id="res" hidden></pre></div>
-      <div class="snips">${snips.map((s) => `<button data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn go" id="run" disabled>▶ Run</button>${hintBtn}<span class="small muted" id="st" role="status"></span></div>`;
+        $("#task").innerHTML = `<div class="cell"><div class="in"><span>[<span id="n"> </span>]</span></div><pre class="src vs">${Q.code(r.code).replace(/(<span class="t\w">)?___(<\/span>)?/, '<span class="hole" id="hole" role="button" tabindex="0">pick a snippet</span>')}</pre><span class="lang">Python</span><pre class="res" id="res" hidden></pre></div>
+      <div class="snips">${snips.map((s) => `<button class="codebit" data-s="${esc(s)}">${Q.bit(s)}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn go" id="run" disabled>▶ Run</button>${hintBtn}<span class="small muted" id="st" role="status"></span></div>`;
     let asked = 0;
     hintNow = () => { // first the idea, then one wrong snippet less
       if (asked++) { const x = [...document.querySelectorAll("[data-s]:not(:disabled)")].find((b) => b.dataset.s !== r.snips[0]); if (x) { x.disabled = true; if (pick === x.dataset.s) put(null); } }
       Q.spot("#hole", r.clue + (asked > 1 ? " I took away one snippet that does not fit." : ""), { up: true });
     };
-    const put = (s) => { Q.unspot(); pick = s; const h = $("#hole"); h.textContent = s || "pick a snippet"; h.classList.toggle("full", !!s); $("#run").disabled = !s; $("#run").classList.toggle("pulse", !!s); };
+    const put = (s) => { Q.unspot(); pick = s; const h = $("#hole"); h.innerHTML = s ? Q.bit(s) : "pick a snippet"; h.classList.toggle("full", !!s); $("#run").disabled = !s; $("#run").classList.toggle("pulse", !!s); };
     document.querySelectorAll("[data-s]").forEach((x) => (x.onclick = () => put(x.dataset.s)));
     $("#hole").onclick = () => put(null); $("#hole").onkeydown = (e) => { if (e.key === "Enter") put(null); };
     $("#run").onclick = async () => {
@@ -127,7 +126,7 @@
       if (res.down) { $("#run").disabled = false; return; }
       if (s === r.snips[0] && !res.err && res.out === r.want) { document.querySelectorAll("[data-s]").forEach((x) => (x.disabled = true)); $("#run").hidden = true; $(".src").innerHTML = Q.explain(r.code.replace("___", s), r.parts); return done(".cell", esc(r.ok), "Point at the marked parts of the code to see what each one does."); }
       document.querySelector(`[data-s="${CSS.escape(s)}"]`).disabled = true; put(null);
-      $("#hole").textContent = s; miss("#hole", esc(r.no[s] || "Read the output and try another one."), [r.topic, esc(r.ok)], { up: true });
+      $("#hole").innerHTML = Q.bit(s); miss("#hole", esc(r.no[s] || "Read the output and try another one."), [r.topic, esc(r.ok)], { up: true });
     };
   }
 

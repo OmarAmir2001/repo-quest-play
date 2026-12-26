@@ -77,7 +77,6 @@ label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
 .side.grow.short{position:static;height:auto;min-height:0;max-height:none;padding-top:4px}.side.grow.short h3{border:0}.side.grow.short pre{flex:none;height:190px}
 .side.grow h3 .small{font-weight:400;color:#a3b1c6;margin-left:6px}
 .tipword.cmdword{background:none;color:#f5a623;border-bottom-color:#f5a623;font-weight:500}.old .tipword.cmdword{color:#d3a45b}
-textarea.locked{background:var(--card2);color:var(--muted)}
 /* level 4: one question at a time */
 .code.diff{display:flex;flex-direction:column;white-space:pre;padding:10px 0;max-height:430px}
 .diff>*{padding:2px 14px;flex:none}.diff .file{color:#f5a623;padding-top:8px}.diff .same{color:#8fa3c4}
@@ -191,19 +190,39 @@ textarea.locked{background:var(--card2);color:var(--muted)}
 .match button:hover,.match button.sel{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 16%,var(--card))}
 .match button.sel::after,.match button.ok::after{background:var(--hot)}
 .match button.ok{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 16%,var(--card))}
-.cell{display:grid;grid-template-columns:52px minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin-top:12px}
-.cell .in{padding:13px 0;text-align:center;font:500 12.5px var(--font);color:var(--muted);background:var(--card2)}
-.cell .src{padding:12px 15px;font:14.5px/1.8 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
-.cell .hole{display:inline-block;min-width:130px;border:2px dashed var(--c3);border-radius:8px;padding:0 9px;text-align:center;color:var(--muted);background:var(--card2);min-height:28px;line-height:24px}
-.cell .hole.full{border-style:solid;color:var(--ink);cursor:pointer}
-.cell .res{grid-column:1/-1;margin:0;border-top:1px solid var(--soft);padding:10px 15px 12px 67px;font:13px/1.55 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
-.cell .res.err{background:var(--bad);color:var(--k)}
-.cell textarea{border:0;border-radius:0;font-size:13.5px;padding:12px 15px;resize:none;overflow:hidden;display:block;background:transparent}
-.cell .run{border:0;background:none;width:100%;font-size:15px;padding:4px 0}
-.cell .run:hover{color:var(--link)}
+/* code like in VS Code (shared/code.js): the words of Dark+ on the brand navy */
+.vs{--gut:44px;counter-reset:ln;color:#d7e0ef;tab-size:4}
+.vs .ln{counter-increment:ln;position:relative;padding-left:var(--gut);min-height:1lh;white-space:pre-wrap;overflow-wrap:break-word}
+.vs .ln::before{content:counter(ln);position:absolute;left:0;width:calc(var(--gut) - 18px);text-align:right;color:#7486a6;user-select:none}
+.tc{color:#7fb069;font-style:italic}.ts{color:#e0a183}.tn{color:#b5cea8}.tk{color:#d291cf}.tb{color:#6cb2ec}.tf{color:#e3e2a6}.tt{color:#4ec9b0}.tv{color:#9cdcfe}
+.vs .tipword{background:rgba(255,255,255,.09);border-bottom-color:#33cec0}
+.ed{position:relative;background:#0b1934;border-radius:12px;overflow:hidden}
+.ed>.vs{position:absolute;inset:0;margin:0;overflow:hidden;pointer-events:none}
+.ed>.vs>div{padding:12px 14px 12px 8px}
+.ed>.vs,.ed>textarea{font:500 14px/22px var(--font);letter-spacing:0;tab-size:4}
+.ed>textarea{position:relative;display:block;width:100%;border:0;border-radius:0;background:transparent;color:transparent;caret-color:#fff;padding:12px 14px 12px 52px;overflow-wrap:break-word}
+.ed>textarea::selection{background:rgba(90,150,220,.42);color:transparent}
+.ed:focus-within{box-shadow:inset 3px 0 0 var(--cyan)}.ed>textarea:focus-visible{outline:0}
+.ed:has(.locked){box-shadow:none}.ed>.locked{cursor:default}
+.cell{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);border:1px solid #33466b;border-radius:12px;overflow:hidden;background:#0b1934;color:#d7e0ef;margin-top:14px}
+.cell:focus-within{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.cell .in{padding:9px 0 8px;font:500 12.5px var(--font);color:#a3b1c6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;border-right:1px solid rgba(255,255,255,.08)}
+.cell .src{padding:12px 14px 30px 8px;font:500 15px/26px var(--font);margin:0}
+.cell .ed{border-radius:0;box-shadow:none}
+.cell textarea{resize:none;overflow:hidden;padding-bottom:28px}
+.cell .lang{position:absolute;right:12px;font:500 11.5px var(--sans);color:#a3b1c6;pointer-events:none;grid-column:2/3;grid-row:1/2;bottom:6px}
+.cell .lang .ok{color:#33cec0}.cell .lang .no{color:#ff8c98}
+.cell .hole{display:inline-block;min-width:130px;border:2px dashed var(--amber);border-radius:7px;padding:0 9px;text-align:center;color:#f3c77c;background:rgba(245,166,35,.1);line-height:24px}
+.cell .hole.full{border-style:solid;color:#d7e0ef;cursor:pointer}
+.cell .res{grid-column:1/-1;margin:0;border-top:1px solid rgba(255,255,255,.12);background:#08142e;color:#d7e0ef;padding:11px 15px 13px 60px;font:13.5px/1.6 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+.cell .res.err{background:#2b1530;color:#ffb9c0;box-shadow:inset 4px 0 0 var(--coral)}
+.cell .run{border:0;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#33cec0;padding:0 0 0 2px}
+.cell .run:hover{background:#33cec0;color:#08142e}.cell .run:disabled{opacity:.4}
 .snips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .snips button{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 14px;font:500 14px var(--font);min-height:44px}
 .snips button:hover{border-color:var(--hot);transform:translateY(-2px)}
+.snips .codebit{background:#0b1934;border-color:#33466b;color:#d7e0ef;font-size:14.5px}
+.snips .codebit:hover{background:#142850}
 .snips button:disabled{opacity:.35;transform:none}
 .slots{counter-reset:s;list-style:none;margin:0;padding:12px;background:#0b1934;border-radius:14px;display:grid;gap:7px}
 .slots li{counter-increment:s;display:flex;gap:12px;align-items:center;color:#a3b1c6;font:14px var(--font)}

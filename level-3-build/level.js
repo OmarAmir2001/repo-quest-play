@@ -127,7 +127,7 @@ def test_another_trip():
     $("#edName").textContent = t.kind === "clone" && !open ? "Everything is committed. But does it work for somebody else?" : naming ? (t.text ? "What is in it" : "") : open || "";
     ed.hidden = naming ? !t.text : !open; ed.value = naming ? t.text : repo.work.get(open) || "";
     ed.readOnly = !(open && ((t.kind === "rules" && open === ".gitignore") || (t.kind === "code" && open === FEAT)));
-    ed.classList.toggle("locked", ed.readOnly); ed.rows = t.kind === "rules" ? 5 : 15;
+    ed.classList.toggle("locked", ed.readOnly); ed.rows = t.kind === "rules" ? 5 : 15; ed.paint();
     $("#live").innerHTML = t.kind === "rules" && open === ".gitignore" ? Q.checks(rules()) : "";
     $("#testBtn").hidden = !(t.kind === "code" && open === FEAT);
     if (t.kind !== "code") $("#out").hidden = true;
@@ -189,7 +189,7 @@ def test_another_trip():
     if (r.broken || now !== repo.work.get(FEAT)) return;
     if (!r.pass) return markCode(true); // the red run marks its own mistake
     green = now;
-    $("#model").innerHTML = `<p><b>Green. Compare it with one good answer.</b> Point at the marked parts to see why they are there.</p><pre class="code wrap" style="margin-top:4px">${Q.explain(F.features.slice(F.features.indexOf("def ")).trim(), [["<= 0", "Checks first, so bad trips never reach the model. <= also catches 0, and a plain < would not."], ["raise ValueError", "Stops with a clear message. A wrong number that goes on quietly is much harder to find."], ["f\"", "An f-string: the parts in curly brackets are replaced by their values."], ["_", "The model was trained on names like 74_41. The order and the underscore must be the same."], ["float(", "Makes sure it is a number, even when the raw data has the text \"2.5\"."]])}</pre>`;
+    $("#model").innerHTML = `<p><b>Green. Compare it with one good answer.</b> Point at the marked parts to see why they are there.</p><pre class="code wrap vs" style="margin-top:4px">${Q.explain(F.features.slice(F.features.indexOf("def ")).trim(), [["<= 0", "Checks first, so bad trips never reach the model. <= also catches 0, and a plain < would not."], ["raise ValueError", "Stops with a clear message. A wrong number that goes on quietly is much harder to find."], ["f\"", "An f-string: the parts in curly brackets are replaced by their values."], ["_", "The model was trained on names like 74_41. The order and the underscore must be the same."], ["float(", "Makes sure it is a number, even when the raw data has the text \"2.5\"."]])}</pre>`;
     right("#out", "All tests pass. It also works for a trip that you have never seen, because your function reads the values from <code>trip</code> and does not repeat the ones in the tests.");
   };
 
@@ -250,6 +250,7 @@ def test_another_trip():
   Q.header(3, Q.slides);
   trust = new Q.Trust($("#trust"), 3);
   town = new Q.City($("#stage"), PLACES, null, "62 14 576 356", 17);
+  Q.editor($("#editor"), () => open || (TASKS[at] || {}).path || "a.py");
   Q.gitlog($("#log"), log); Q.sides(); draw();
   Q.cover(3, Q.slides, () => screen());
   window.__game = { repo, trust, TASKS, FEAT };

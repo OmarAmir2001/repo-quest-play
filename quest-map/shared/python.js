@@ -80,14 +80,28 @@ def quest_cell(code, reset):
     return json.dumps({"ok": err is None, "out": buf.getvalue().rstrip(), "err": err})
 `;
   const WORKER = `
-let ready;
+let ready, blocked = "", current = 0;
+// Python's loader swallows some errors and then waits for ever. Tell the page instead.
+self.addEventListener("unhandledrejection", (e) => { e.preventDefault(); postMessage({ id: current, ok: false, dead: true, error: String(e.reason && e.reason.message || e.reason) + blocked }); });
+self.addEventListener("securitypolicyviolation", (e) => { blocked = " (blocked by this page: " + e.effectiveDirective + " " + e.blockedURI + ")"; });
 const loaded = new Set();
 onmessage = async (e) => {
-  const { id, kind, base, harness, files, code, reset, packages } = e.data;
+  const { id, kind, base, local, harness, files, code, reset, packages } = e.data;
+  current = id;
   const say = (status) => postMessage({ id, status });
   try {
     if (!ready) ready = (async () => {
       say("Starting Python…");
+      // every download goes through here: from the page's own folder if it has one, and a failure is reported at once
+      const far = self.fetch.bind(self);
+      self.fetch = async (u, o) => {
+        const s = String(u && u.url || u), mine = local && s.startsWith(base);
+        try {
+          const r = await far(mine ? local + s.slice(base.length) + ".bin" : u, mine ? undefined : o);
+          if (!r.ok) throw new Error("the server answered " + r.status);
+          return s.endsWith(".wasm") && mine ? new Response(await r.arrayBuffer(), { headers: { "Content-Type": "application/wasm" } }) : r;
+        } catch (err) { postMessage({ id: current, ok: false, dead: true, error: "could not download " + s.split("/").pop() + ": " + err.message + blocked }); throw err; }
+      };
       importScripts(base + "pyodide.js");
       const py = await loadPyodide({ indexURL: base });
       py.runPython(harness);
@@ -105,7 +119,7 @@ onmessage = async (e) => {
     postMessage({ id, started: true });
     const out = kind === "cell" ? py.globals.get("quest_cell")(code, !!reset) : py.globals.get("quest_run")(files);
     postMessage({ id, ok: true, result: JSON.parse(out) });
-  } catch (err) { if (!loaded.size) ready = null; postMessage({ id, ok: false, error: String(err && err.message || err) }); }
+  } catch (err) { if (!loaded.size) ready = null; postMessage({ id, ok: false, error: String(err && err.message || err) + blocked }); }
 };`;
   let worker = null, seq = 0, booted = null;
   const waiting = new Map();
@@ -119,6 +133,7 @@ onmessage = async (e) => {
       if (e.data.started) { w.timer = setTimeout(() => { stop(); w.resolve({ install: true, ok: false, code: 2, tests: [], timeout: true, err: "Stopped. Is there a loop that never ends? All variables are gone, so run the cells from the top again.", out: "Stopped after " + Q.config.pythonTimeoutMs / 1000 + " seconds. Is there a loop that never ends?" }); }, Q.config.pythonTimeoutMs); return; }
       clearTimeout(w.timer); waiting.delete(e.data.id);
       e.data.ok ? w.resolve(e.data.result) : w.reject(new Error(e.data.error));
+      if (e.data.dead) { for (const x of waiting.values()) { clearTimeout(x.timer); x.reject(new Error(e.data.error)); } stop(); }
     };
     worker.onerror = (e) => { for (const w of waiting.values()) w.reject(new Error(e.message || "The Python worker stopped.")); waiting.clear(); stop(); };
   }
@@ -128,11 +143,13 @@ onmessage = async (e) => {
     return new Promise((resolve, reject) => {
       const id = ++seq;
       waiting.set(id, { resolve, reject, say });
-      worker.postMessage(Object.assign({ id, base: Q.config.pyodide, harness: HARNESS }, msg));
+      worker.postMessage(Object.assign({ id, base: Q.config.pyodide, local: Q.config.pyodideLocal && new URL(Q.config.pyodideLocal, location.href.split("#")[0]).href, harness: HARNESS }, msg));
     });
   }
   Q.python = {
     // start the download early, while the player still reads. A failure is reported later, when the code runs.
+    // loads Python and the packages, and tells how it goes: say(text). Rejects with the reason.
+    prepare(packages, say) { return send({ kind: "boot", packages }, say); },
     warm() { send({ kind: "boot", packages: [] }).catch(() => {}); },
     boot() { return (booted = booted || send({ kind: "boot", packages: Q.packages || ["pytest"] }).catch((e) => { stop(); throw e; })); },
     // files: {path: text}. Resolves to {install, code, tests:[{name, ok}], out}

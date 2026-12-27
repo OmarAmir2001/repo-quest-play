@@ -4,6 +4,8 @@ Quest.config = {
   saveKey: "quest-map-1",
   trust: { start: 100, word: "trust", cost: 10 }, // 10 wrong answers and you are out
   pyodide: "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/",
+  // As a Claude artifact the page may not download from other sites. There it carries Python's files itself, in the folder py/ (name + ".bin").
+  pyodideLocal: /claudeusercontent\.com$/.test(location.hostname) ? "py/" : "",
   pythonTimeoutMs: 20000,
   repoQuest: "https://omaramir2001.github.io/repo-quest-play/",
   // The first games, longer than the ones here. They live on their own page: [folder, name, kind, topic, goal]
@@ -32,4 +34,9 @@ Quest.config = {
 };
 Quest.games = [];
 /* One game: Quest.add(topic, type, name, goal, steps, {take}). See README for the step kinds. */
-Quest.add = (topic, type, name, goal, steps, more) => { const n = Quest.games.filter((g) => g.topic === topic).length + 1; Quest.games.push({ id: `${topic}-${n}`, n, topic, type, name, goal, steps, ...more }); };
+// more.id gives a game its own address, more.after puts it behind another game. Never change an id: the player's stars hang on it.
+Quest.add = (topic, type, name, goal, steps, more = {}) => {
+  const G = Quest.games, count = G.filter((g) => g.topic === topic).length + 1, g = { id: `${topic}-${count}`, topic, type, name, goal, steps, ...more };
+  G.splice(more.after ? G.findIndex((x) => x.id === more.after) + 1 : G.length, 0, g); G.filter((x) => x.topic === topic).forEach((x, i) => (x.n = i + 1));
+};
+Quest.projects = [];

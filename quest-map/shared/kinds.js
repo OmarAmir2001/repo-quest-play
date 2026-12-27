@@ -88,8 +88,8 @@
       $(".in", B(b)).insertAdjacentHTML("beforeend", `<span class="got">${show(it[0])}</span>`); at++; draw();
       at === o.length ? ui.done(B(b), it[2], { by: "#bins" }) : ui.good(B(b), it[2], { by: "#bins" });
     };
-    all(".bin", ui.box).forEach((b) => (b.onclick = () => put(+b.dataset.b))); draw();
-    return { how: s.how || "Click the group where it belongs.", hint: (n) => (n ? [B(s.items[o[at]][1]), "It belongs here."] : ["#item", s.hint]), wrong: () => put((s.items[o[at]][1] + 1) % s.bins.length), right: () => put(s.items[o[at]][1]) };
+    all(".bin", ui.box).forEach((b) => (b.onclick = () => put(+b.dataset.b))); draw(); Q.drag(ui.box, ".item", ".bin", (el, to) => put(+to.dataset.b));
+    return { how: s.how || "Drag it into the right group, or click the group.", hint: (n) => (n ? [B(s.items[o[at]][1]), "It belongs here."] : ["#item", s.hint]), wrong: () => put((s.items[o[at]][1] + 1) % s.bins.length), right: () => put(s.items[o[at]][1]) };
   };
 
   // ---- put in order. parts: [[text, why it comes now, why it is too early], ...] in the right order.
@@ -109,9 +109,9 @@
       if (at < s.parts.length) return ui.good(el(k), why, { by: innerWidth > 760 ? "#src" : "#act" });
       out(s); ui.done("#src", s.why || why);
     };
-    all(".answer", ui.box).forEach((b) => (b.onclick = () => pick(+b.dataset.k))); draw();
+    all(".answer", ui.box).forEach((b) => (b.onclick = () => pick(+b.dataset.k))); draw(); Q.drag(ui.box, ".answer", "#src", (el) => pick(+el.dataset.k));
     const now = () => everything.findIndex((e) => e.i === at);
-    return { how: s.how || (s.file ? "Click the block that comes next." : "Click the step that comes next."), hint: (n) => (n ? [el(now()), "This one comes next."] : ["#src .hole, #src .next", s.hint]),
+    return { how: s.how || (s.file ? "Drag the block that comes next into the file, or click it." : "Drag the step that comes next into the list, or click it."), hint: (n) => (n ? [el(now()), "This one comes next."] : ["#src .hole, #src .next", s.hint]),
       wrong: () => { const b = all(".answer:not(:disabled)", ui.box).find((x) => +x.dataset.k !== now() && everything[x.dataset.k].t !== s.parts[at][0]); if (!b) return false; pick(+b.dataset.k); }, right: () => pick(now()) };
   };
 
@@ -128,8 +128,8 @@
     };
     const el = (i) => $(`.codebit[data-i="${i}"]`);
     const pick = (i) => { const h = s.holes[at]; if (i) return ui.bad(el(i), h[i][1], { off: el(i) }); at++; draw(); if (at < s.holes.length) return ui.good(".hole.now", h[0][1], { by: "#src" }); out(s); ui.done("#src", h[0][1]); };
-    draw();
-    return { how: s.how || "Click the word that fits in the marked gap.", hint: (n) => (n ? [el(0), "This one fits."] : [".hole.now", s.hint]), wrong: () => { const b = all(".codebit:not(:disabled)", ui.box).find((x) => x.dataset.i !== "0"); if (!b) return false; b.click(); }, right: () => el(0).click() };
+    draw(); Q.drag(ui.box, ".codebit", "#src", (el) => pick(+el.dataset.i));
+    return { how: s.how || "Drag the word that fits into the marked gap, or click it.", hint: (n) => (n ? [el(0), "This one fits."] : [".hole.now", s.hint]), wrong: () => { const b = all(".codebit:not(:disabled)", ui.box).find((x) => x.dataset.i !== "0"); if (!b) return false; b.click(); }, right: () => el(0).click() };
   };
 
   // ---- click the line. bad: [line numbers, from 1], others: {line: why not}, no: why not for the rest

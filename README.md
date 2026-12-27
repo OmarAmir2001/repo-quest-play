@@ -1,6 +1,6 @@
 # Quest Map
 
-35 learning games on Python, Git and GitHub, FastAPI and Docker, for the students of the MLOps MENA community.
+44 learning games and a data project on Python, Git and GitHub, FastAPI and Docker, for the students of the MLOps MENA community.
 
 **Play it: https://omaramir2001.github.io/repo-quest-play/**
 

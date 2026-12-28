@@ -1,0 +1,72 @@
+/* Colours and fonts from mlopsmena.com: navy, teal, cyan, amber, with coral and violet beside them. */
+:root {
+  color-scheme: light;
+  --k: #08142e;
+  --deep: #08142e; /* brand navy: ink on colour, and every stage */
+  --teal: #33cec0;
+  --cyan: #2cacd1;
+  --amber: #f5a623;
+  --coral: #ff6b7a;
+  --violet: #a78bfa;
+  --ink: #08142e;
+  --muted: #586680;
+  --card: #fff;
+  --card2: #f1f5fa;
+  --soft: rgba(15, 33, 64, 0.13);
+  --line: rgba(15, 33, 64, 0.24);
+  --field: #fff;
+  --bg: #fafbfd;
+  --glow1: rgba(51, 206, 192, 0.16);
+  --glow2: rgba(236, 151, 35, 0.14);
+  --good: #c8f1ec;
+  --bad: #ffdade;
+  --note: #fdebcb;
+  --info: #e4dcfd;
+  --link: #0e7c99;
+  --plot: #dfe8f4;
+  --brand: linear-gradient(100deg, #33cec0, #2cacd1 50%, #ec9723);
+  /* what a file is: the same in all levels */
+  --f-code: #a78bfa;
+  --f-test: #33cec0;
+  --f-set: #8fa3c4;
+  --f-word: #fff;
+  --f-book: #f5a623;
+  --f-risk: #ff6b7a;
+  --sans: Inter, system-ui, "Segoe UI", sans-serif;
+  --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+/* one brand colour leads each level */
+.l0,
+.l1 {
+  --hot: var(--teal);
+  --c3: var(--amber);
+}
+.l2 {
+  --hot: var(--cyan);
+  --c3: var(--amber);
+}
+.l3 {
+  --hot: var(--amber);
+  --c3: var(--cyan);
+}
+.l4 {
+  --hot: var(--coral);
+  --c3: var(--amber);
+}
+.q1 {
+  --hot: var(--violet);
+  --c3: var(--amber);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #fff;
+  --muted: #a3b1c6;
+  --card: #0f1f40;
+  --card2: #172a50;
+  --soft: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.28);
+  --field: #0a1835;
+  --bg: #08142e;
+  --link: #33cec0;
+  --deep: #050d1f;
+}

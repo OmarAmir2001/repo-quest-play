@@ -1,0 +1,74 @@
+/* What flies when a button is pressed: js/ui/effects.js. */
+.fx {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 70;
+}
+.fx i {
+  position: absolute;
+  pointer-events: none;
+}
+.fx .sheet {
+  overflow: hidden;
+}
+.fx .sheet b {
+  position: absolute;
+}
+.fx .spark,
+.fx .glow {
+  border-radius: 50%;
+}
+.fx .ray {
+  width: 4px;
+  height: 14px;
+  border-radius: 4px;
+  background: #f5a623;
+}
+.fx .flash {
+  background: #fff;
+}
+.fx .icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* and how a button feels under the finger */
+.btn,
+.tok,
+.codebit,
+.answer,
+.bin,
+.hunt2 button,
+.bubble button,
+.top button {
+  transition:
+    transform 0.12s,
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.btn:active:not(:disabled),
+.tok:active:not(:disabled),
+.codebit:active:not(:disabled),
+.answer:active:not(:disabled),
+.bin:active,
+.hunt2 button:active,
+.bubble button:active,
+.top button:active {
+  transform: scale(0.95);
+}
+.btn.go:hover:not(:disabled) {
+  box-shadow: 0 8px 20px -8px rgba(245, 166, 35, 0.8);
+}
+.answer:hover:not(:disabled) {
+  transform: translateX(3px);
+}

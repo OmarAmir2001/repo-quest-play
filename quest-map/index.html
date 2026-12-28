@@ -1,36 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quest Map</title>
-<meta name="claude:search" content="Quest Map: short learning games on Python, Git and GitHub, FastAPI and Docker. A map shows four topics as roads. Every game is one of five kinds: connect, predict, build, fix, review. Players drag blocks, watch their answer run, see the reason at once, and can run real Python in the browser, also in a data project with a notebook. Navy, teal and amber look.">
-<link rel="stylesheet" href="shared/style.css?v=5">
-<link rel="stylesheet" href="shared/map.css?v=5">
-</head>
-<body class="l0">
-<div id="app"></div>
-<script src="shared/config.js?v=5"></script>
-<script src="shared/scene.js?v=5"></script>
-<script src="shared/tips.js?v=5"></script>
-<script src="shared/code.js?v=5"></script>
-<script src="shared/python.js?v=5"></script>
-<script src="shared/docker.js?v=5"></script>
-<script src="shared/app.js?v=5"></script>
-<script src="shared/cover.js?v=5"></script>
-<script src="shared/fired.js?v=5"></script>
-<script src="shared/slides.js?v=5"></script>
-<script src="shared/kinds.js?v=5"></script>
-<script src="shared/stages.js?v=5"></script>
-<script src="shared/kinds2.js?v=5"></script>
-<script src="shared/notebook.js?v=5"></script>
-<script src="shared/project.js?v=5"></script>
-<script src="games/python.js?v=5"></script>
-<script src="games/git.js?v=5"></script>
-<script src="games/fastapi.js?v=5"></script>
-<script src="games/docker.js?v=5"></script>
-<script src="games/visual.js?v=5"></script>
-<script src="projects/rides.js?v=5"></script>
-<script>Quest.start();</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quest Map</title>
+    <meta
+      name="claude:search"
+      content="Quest Map: short learning games on Python, Git and GitHub, FastAPI and Docker. A map shows four topics as roads. Every game is one of five kinds: connect, predict, build, fix, review. Players drag blocks, watch their answer run, see the reason at once, and can run real Python in the browser, also in a data project with a notebook. Navy, teal and amber look."
+    />
+    <link rel="stylesheet" href="css/tokens.css?v=6" />
+    <link rel="stylesheet" href="css/base.css?v=6" />
+    <link rel="stylesheet" href="css/game.css?v=6" />
+    <link rel="stylesheet" href="css/cover.css?v=6" />
+    <link rel="stylesheet" href="css/coach.css?v=6" />
+    <link rel="stylesheet" href="css/effects.css?v=6" />
+  </head>
+  <body class="l0">
+    <div id="app"></div>
+
+    <!-- Settings and small helpers -->
+    <script src="js/config.js?v=6"></script>
+    <script src="js/core/registry.js?v=6"></script>
+    <script src="js/core/dom.js?v=6"></script>
+    <script src="js/core/store.js?v=6"></script>
+
+    <!-- Things you see on many pages -->
+    <script src="js/ui/icons.js?v=6"></script>
+    <script src="js/ui/iso.js?v=6"></script>
+    <script src="js/ui/code.js?v=6"></script>
+    <script src="js/ui/tips.js?v=6"></script>
+    <script src="js/ui/drag.js?v=6"></script>
+    <script src="js/ui/stage.js?v=6"></script>
+    <script src="js/ui/people.js?v=6"></script>
+    <script src="js/ui/cover.js?v=6"></script>
+    <script src="js/ui/slides.js?v=6"></script>
+    <script src="js/ui/tours.js?v=6"></script>
+    <script src="js/ui/coach.js?v=6"></script>
+    <script src="js/ui/effects.js?v=6"></script>
+    <script src="js/ui/fired.js?v=6"></script>
+    <script src="js/core/trust.js?v=6"></script>
+
+    <!-- Python and Docker in the browser -->
+    <script src="js/runtime/python.js?v=6"></script>
+    <script src="js/runtime/docker-sim.js?v=6"></script>
+    <script src="js/runtime/notebook.js?v=6"></script>
+
+    <!-- The pictures that move -->
+    <script src="js/pictures/tools.js?v=6"></script>
+    <script src="js/pictures/pixels.js?v=6"></script>
+    <script src="js/pictures/taxi.js?v=6"></script>
+    <script src="js/pictures/ports.js?v=6"></script>
+    <script src="js/pictures/fit.js?v=6"></script>
+    <script src="js/pictures/gate.js?v=6"></script>
+
+    <!-- How each kind of step is played -->
+    <script src="js/steps/tools.js?v=6"></script>
+    <script src="js/steps/pick.js?v=6"></script>
+    <script src="js/steps/multi.js?v=6"></script>
+    <script src="js/steps/type.js?v=6"></script>
+    <script src="js/steps/match.js?v=6"></script>
+    <script src="js/steps/sort.js?v=6"></script>
+    <script src="js/steps/order.js?v=6"></script>
+    <script src="js/steps/fill.js?v=6"></script>
+    <script src="js/steps/line.js?v=6"></script>
+    <script src="js/steps/code.js?v=6"></script>
+    <script src="js/steps/docker.js?v=6"></script>
+    <script src="js/steps/live.js?v=6"></script>
+    <script src="js/steps/tune.js?v=6"></script>
+    <script src="js/steps/trace.js?v=6"></script>
+    <script src="js/steps/hunt.js?v=6"></script>
+    <script src="js/steps/swap.js?v=6"></script>
+    <script src="js/steps/graph.js?v=6"></script>
+    <script src="js/steps/probe.js?v=6"></script>
+    <script src="js/steps/breakit.js?v=6"></script>
+
+    <!-- The pages -->
+    <script src="js/pages/header.js?v=6"></script>
+    <script src="js/pages/map.js?v=6"></script>
+    <script src="js/pages/library.js?v=6"></script>
+    <script src="js/pages/morning.js?v=6"></script>
+    <script src="js/pages/game.js?v=6"></script>
+    <script src="js/pages/projects.js?v=6"></script>
+    <script src="js/core/router.js?v=6"></script>
+
+    <!-- The content. The order here is the order on the map -->
+    <script src="content/python/shared.js?v=6"></script>
+    <script src="content/python/01-what-kind-of-value.js?v=6"></script>
+    <script src="content/python/02-what-does-it-print.js?v=6"></script>
+    <script src="content/python/03-drive-the-taxi.js?v=6"></script>
+    <script src="content/python/04-your-first-function.js?v=6"></script>
+    <script src="content/python/05-pick-the-right-box.js?v=6"></script>
+    <script src="content/python/06-paint-with-numbers.js?v=6"></script>
+    <script src="content/python/07-read-the-error.js?v=6"></script>
+    <script src="content/python/08-two-names-one-list.js?v=6"></script>
+    <script src="content/python/09-search-and-sort.js?v=6"></script>
+    <script src="content/python/10-a-function-that-says-no.js?v=6"></script>
+    <script src="content/python/11-teach-a-line.js?v=6"></script>
+    <script src="content/python/12-karims-pull-request.js?v=6"></script>
+    <script src="content/python/13-the-ai-wrote-it.js?v=6"></script>
+    <script src="content/git/01-where-is-my-work.js?v=6"></script>
+    <script src="content/git/02-what-will-git-say.js?v=6"></script>
+    <script src="content/git/03-from-change-to-pull-request.js?v=6"></script>
+    <script src="content/git/04-branches-and-merges.js?v=6"></script>
+    <script src="content/git/05-grow-the-tree.js?v=6"></script>
+    <script src="content/git/06-undo-without-fear.js?v=6"></script>
+    <script src="content/git/07-find-the-bad-commit.js?v=6"></script>
+    <script src="content/git/08-merge-conflict.js?v=6"></script>
+    <script src="content/git/09-should-this-go-in.js?v=6"></script>
+    <script src="content/fastapi/shared.js?v=6"></script>
+    <script src="content/fastapi/01-speak-http.js?v=6"></script>
+    <script src="content/fastapi/02-200-404-or-422.js?v=6"></script>
+    <script src="content/fastapi/03-your-first-endpoint.js?v=6"></script>
+    <script src="content/fastapi/04-refuse-bad-data.js?v=6"></script>
+    <script src="content/fastapi/05-the-endpoint-is-broken.js?v=6"></script>
+    <script src="content/fastapi/06-knock-on-the-door.js?v=6"></script>
+    <script src="content/fastapi/07-small-words-big-effects.js?v=6"></script>
+    <script src="content/fastapi/08-is-this-api-safe.js?v=6"></script>
+    <script src="content/docker/shared.js?v=6"></script>
+    <script src="content/docker/01-image-or-container.js?v=6"></script>
+    <script src="content/docker/02-what-gets-built-again.js?v=6"></script>
+    <script src="content/docker/03-pack-your-api.js?v=6"></script>
+    <script src="content/docker/04-flags-and-files.js?v=6"></script>
+    <script src="content/docker/05-it-will-not-run.js?v=6"></script>
+    <script src="content/docker/06-open-the-right-door.js?v=6"></script>
+    <script src="content/docker/07-small-safe-fast.js?v=6"></script>
+    <script src="content/docker/08-what-is-still-there.js?v=6"></script>
+    <script src="content/docker/09-the-2-gb-image.js?v=6"></script>
+    <script src="content/projects/rides.js?v=6"></script>
+
+    <!-- Start -->
+    <script src="js/main.js?v=6"></script>
+  </body>
 </html>
